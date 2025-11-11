@@ -2,8 +2,10 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { UserModule } from './user/user.module';
 import { ConfigModule } from '@nestjs/config';
+
+import { UserModule } from './user/user.module';
+import { LevelMasterModule } from './levelMaster/levelMaster.module';
 
 @Module({
   imports: [
@@ -22,14 +24,16 @@ import { ConfigModule } from '@nestjs/config';
       database: process.env.DB_NAME || 'nestjs_db',
       autoLoadEntities: true,
       synchronize: true,
+      logging: true,
     }),
     UserModule,
+    LevelMasterModule,
   ],
   controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule {
   constructor() {
-    console.log('Connected to DB:', process.env.DB_PASS);
+    console.log('Connected to PostgreSQL successfully:', process.env.DB_PASS);
   }
 }
