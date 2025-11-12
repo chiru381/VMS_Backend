@@ -6,6 +6,7 @@ import { ConfigModule } from '@nestjs/config';
 
 import { UserModule } from './user/user.module';
 import { LevelMasterModule } from './levelMaster/levelMaster.module';
+import { ModelMasterModule } from './modelMaster/modelMaster.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { LevelMasterModule } from './levelMaster/levelMaster.module';
     }),
     UserModule,
     LevelMasterModule,
+    ModelMasterModule,
   ],
   controllers: [AppController],
   providers: [AppService],
