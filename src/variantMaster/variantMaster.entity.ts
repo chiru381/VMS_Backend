@@ -14,6 +14,9 @@ export class VariantMaster {
   @Column({ type: 'varchar', length: 50, nullable: true })
   VariantCode: string;
 
+  @Column({ type: 'varchar', length: 150, nullable: true })
+  VariantDescription: string;
+
   @Column({ type: 'boolean', default: true })
   IsActive: boolean;
 

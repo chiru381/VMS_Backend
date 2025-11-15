@@ -19,6 +19,7 @@ export class VariantMasterController {
     @Body()
     body: {
       VariantCode?: string;
+      VariantDescription?: string;
       IsActive?: boolean;
       Status?: string;
     },
