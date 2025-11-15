@@ -8,6 +8,7 @@ import { UserModule } from './user/user.module';
 import { LevelMasterModule } from './levelMaster/levelMaster.module';
 import { ModelMasterModule } from './modelMaster/modelMaster.module';
 import { ColourMasterModule } from './colourMaster/colourMaster.module';
+import { VariantMasterModule } from './variantMaster/variantMaster.module';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { ColourMasterModule } from './colourMaster/colourMaster.module';
     LevelMasterModule,
     ModelMasterModule,
     ColourMasterModule,
+    VariantMasterModule,
   ],
   controllers: [AppController],
   providers: [AppService],
