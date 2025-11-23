@@ -4,11 +4,11 @@ import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
 
-import { UserMasterModule } from './userMaster/userMaster.module';
-import { LevelMasterModule } from './levelMaster/levelMaster.module';
-import { ModelMasterModule } from './modelMaster/modelMaster.module';
-import { ColourMasterModule } from './colourMaster/colourMaster.module';
-import { VariantMasterModule } from './variantMaster/variantMaster.module';
+import { UserMasterModule } from './Masters/userMaster/userMaster.module';
+import { LevelMasterModule } from './Masters/levelMaster/levelMaster.module';
+import { ModelMasterModule } from './Masters/modelMaster/modelMaster.module';
+import { ColourMasterModule } from './Masters/colourMaster/colourMaster.module';
+import { VariantMasterModule } from './Masters/variantMaster/variantMaster.module';
 
 @Module({
   imports: [
