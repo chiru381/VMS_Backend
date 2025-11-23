@@ -29,7 +29,10 @@ export class VariantMasterService {
     return record;
   }
 
-  async update(id: number, data: Partial<VariantMaster>): Promise<VariantMaster> {
+  async update(
+    id: number,
+    data: Partial<VariantMaster>,
+  ): Promise<VariantMaster> {
     const record = await this.findOne(id);
     if (!record) {
       throw new NotFoundException(`VariantMaster with ID ${id} not found`);
