@@ -4,7 +4,7 @@ import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
 
-import { UserModule } from './user/user.module';
+import { UserMasterModule } from './userMaster/userMaster.module';
 import { LevelMasterModule } from './levelMaster/levelMaster.module';
 import { ModelMasterModule } from './modelMaster/modelMaster.module';
 import { ColourMasterModule } from './colourMaster/colourMaster.module';
@@ -29,7 +29,7 @@ import { VariantMasterModule } from './variantMaster/variantMaster.module';
       synchronize: true,
       logging: true,
     }),
-    UserModule,
+    UserMasterModule,
     LevelMasterModule,
     ModelMasterModule,
     ColourMasterModule,
