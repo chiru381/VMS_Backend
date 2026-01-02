@@ -10,39 +10,40 @@ export class NationMasterService {
     private readonly nationRepo: Repository<NationMaster>,
   ) {}
 
-  // Get all nations
   findAll(): Promise<NationMaster[]> {
-    return this.nationRepo.find();
+    return this.nationRepo.find({ relations: ['states'] });
   }
 
-  // Get one nation by ID
   async findOne(id: number): Promise<NationMaster> {
     const nation = await this.nationRepo.findOne({
       where: { NationID: id },
+      relations: ['states'],
     });
 
     if (!nation) {
-      throw new NotFoundException(`NationMaster with ID ${id} not found`);
+      throw new NotFoundException(`Nation with ID ${id} not found`);
     }
 
     return nation;
   }
 
-  // Create new nation
   create(data: Partial<NationMaster>): Promise<NationMaster> {
-    const newNation = this.nationRepo.create(data);
-    return this.nationRepo.save(newNation);
+    const nation = this.nationRepo.create(data);
+    return this.nationRepo.save(nation);
   }
 
-  // Update nation
   async update(id: number, data: Partial<NationMaster>): Promise<NationMaster> {
     await this.nationRepo.update(id, data);
     return this.findOne(id);
   }
 
-  // Delete nation
   async delete(id: number): Promise<{ message: string }> {
-    await this.nationRepo.delete(id);
+    const result = await this.nationRepo.delete(id);
+
+    if (!result.affected) {
+      throw new NotFoundException(`Nation with ID ${id} not found`);
+    }
+
     return { message: 'Nation deleted successfully' };
   }
 }

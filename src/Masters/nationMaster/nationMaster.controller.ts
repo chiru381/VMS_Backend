@@ -8,9 +8,7 @@ import {
   Body,
   ParseIntPipe,
 } from '@nestjs/common';
-
 import { ApiTags, ApiBody } from '@nestjs/swagger';
-
 import { NationMasterService } from './nationMaster.service';
 import { CreateNationDto } from './create-nation.dto';
 import { UpdateNationDto } from './update-nation.dto';
@@ -19,37 +17,35 @@ import { NationMaster } from './nationMaster.entity';
 @ApiTags('NationMaster')
 @Controller('nation-master')
 export class NationMasterController {
-  constructor(private readonly nationMasterService: NationMasterService) {}
+  constructor(private readonly service: NationMasterService) {}
 
   @Post()
   @ApiBody({ type: CreateNationDto })
-  async create(@Body() body: CreateNationDto): Promise<NationMaster> {
-    return this.nationMasterService.create(body);
+  create(@Body() body: CreateNationDto): Promise<NationMaster> {
+    return this.service.create(body);
   }
 
   @Get()
-  async findAll(): Promise<NationMaster[]> {
-    return this.nationMasterService.findAll();
+  findAll(): Promise<NationMaster[]> {
+    return this.service.findAll();
   }
 
   @Get(':id')
-  async findOne(@Param('id', ParseIntPipe) id: number): Promise<NationMaster> {
-    return this.nationMasterService.findOne(id);
+  findOne(@Param('id', ParseIntPipe) id: number): Promise<NationMaster> {
+    return this.service.findOne(id);
   }
 
   @Put(':id')
   @ApiBody({ type: UpdateNationDto })
-  async update(
+  update(
     @Param('id', ParseIntPipe) id: number,
-    @Body() data: UpdateNationDto,
+    @Body() body: UpdateNationDto,
   ): Promise<NationMaster> {
-    return this.nationMasterService.update(id, data);
+    return this.service.update(id, body);
   }
 
   @Delete(':id')
-  async delete(
-    @Param('id', ParseIntPipe) id: number,
-  ): Promise<{ message: string }> {
-    return this.nationMasterService.delete(id);
+  delete(@Param('id', ParseIntPipe) id: number): Promise<{ message: string }> {
+    return this.service.delete(id);
   }
 }
